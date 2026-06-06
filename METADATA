@@ -9,11 +9,12 @@ third_party {
     type: HOMEPAGE
     value: "https://github.com/tensorflow/tflite-support"
   }
-  url {
-    type: GIT
-    value: "https://github.com/tensorflow/tflite-support"
+  identifier {
+    type: "Git"
+    value: "https://github.com/tensorflow/tflite-support.git"
+    version: "6ccadfc05db12b67e060f49643254e44230955a4"
+    closest_version: "v0.1.0"
   }
-  version: "v0.1.0"
   last_upgrade_date { year: 2021 month: 1 day: 14 }
   license_type: NOTICE
 }
