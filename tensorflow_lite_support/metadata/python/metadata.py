@@ -411,7 +411,8 @@ class MetadataPopulator(object):
               "File, '{0}', does not exist in the zipfile, {1}.".format(
                   f, src_zip))
         file_buffer = src_zf.read(f)
-        dst_zf.writestr(f, file_buffer)
+        # Use ZipInfo for a fixed timestamp to keep output deterministic.
+        dst_zf.writestr(zipfile.ZipInfo(f), file_buffer)
 
   def _get_associated_files_from_process_units(self, table, field_name):
     """Gets the files that are attached the process units field of a table.
@@ -534,8 +535,9 @@ class MetadataPopulator(object):
 
       # (2) Append of to a temp file as a zip.
       with _open_as_zipfile(temp, "a") as zf:
-        for file_name, file_buffer in self._associated_files.items():
-          zf.writestr(file_name, file_buffer)
+        # Use ZipInfo for a fixed timestamp and sort by name for determinism.
+        for file_name, file_buffer in sorted(self._associated_files.items()):
+          zf.writestr(zipfile.ZipInfo(file_name), file_buffer)
 
       # (3) Copy temp file to model file.
       temp.seek(0)
